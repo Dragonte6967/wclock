@@ -27,11 +27,9 @@ import androidx.core.view.WindowInsetsControllerCompat
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
-// 1. 保持屏幕常亮
+        // 保持屏幕常亮
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-
-        // 2. 隐藏状态栏和导航栏 (全屏沉浸)
+        // 隐藏状态栏和导航栏 (全屏沉浸)
         WindowCompat.setDecorFitsSystemWindows(window, false)
         val controller = WindowInsetsControllerCompat(window, window.decorView)
         controller.hide(WindowInsetsCompat.Type.statusBars() or WindowInsetsCompat.Type.navigationBars())
@@ -59,9 +57,6 @@ fun EInkCalendarScreen() {
 
     // 格式化工具
     val chineseYear = formatChineseYear(calendar.get(Calendar.YEAR))
-    val dateStr = SimpleDateFormat("四月二十日 星期一", Locale.CHINESE).apply {
-        // 这里手动模拟草图中的格式，实际可用 SimpleDateFormat("M月d日 EEEE")
-    }.format(calendar.time)
 
     val timeStr = SimpleDateFormat("HH:mm", Locale.getDefault()).format(calendar.time)
 
